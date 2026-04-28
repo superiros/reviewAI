@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ReviewBoost AI — Deep indigo + electric violet + golden stars */
+    --background: 240 47% 7%;            /* #0a0a1f-ish */
+    --foreground: 210 40% 98%;
+
+    --surface: 240 40% 11%;              /* card surfaces */
+    --surface-elevated: 240 35% 15%;
+
+    --card: 240 40% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 240 40% 13%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 262 83% 58%;              /* electric violet #7c3aed */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 262 90% 70%;
+
+    --secondary: 240 30% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 240 25% 16%;
+    --muted-foreground: 240 10% 65%;
+
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --gold: 38 92% 50%;                  /* #f59e0b */
+    --gold-glow: 45 96% 64%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 25% 20%;
+    --input: 240 30% 16%;
+    --ring: 262 83% 58%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 240 50% 5%;
+    --sidebar-foreground: 240 10% 75%;
+    --sidebar-primary: 262 83% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 35% 12%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 240 30% 14%;
+    --sidebar-ring: 262 83% 58%;
+
+    /* Gradients */
+    --gradient-hero: radial-gradient(ellipse at top, hsl(262 83% 25% / 0.6), transparent 60%),
+                     radial-gradient(ellipse at bottom right, hsl(280 90% 30% / 0.4), transparent 50%),
+                     linear-gradient(135deg, hsl(240 47% 7%), hsl(245 50% 10%));
+    --gradient-primary: linear-gradient(135deg, hsl(262 83% 58%), hsl(280 90% 65%));
+    --gradient-gold: linear-gradient(135deg, hsl(45 96% 64%), hsl(38 92% 50%));
+    --gradient-mesh: radial-gradient(at 20% 20%, hsl(262 83% 50% / 0.3) 0px, transparent 50%),
+                     radial-gradient(at 80% 30%, hsl(280 90% 60% / 0.25) 0px, transparent 50%),
+                     radial-gradient(at 40% 90%, hsl(220 90% 55% / 0.2) 0px, transparent 50%);
+
+    /* Shadows */
+    --shadow-glass: 0 8px 32px 0 hsl(240 50% 3% / 0.5), inset 0 1px 0 0 hsl(0 0% 100% / 0.06);
+    --shadow-glow: 0 0 40px hsl(262 83% 58% / 0.4);
+    --shadow-gold-glow: 0 0 30px hsl(45 96% 60% / 0.5);
+    --shadow-card: 0 4px 24px hsl(240 50% 3% / 0.4);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body {
+    @apply bg-background text-foreground;
+    background-image: var(--gradient-mesh);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass {
+    background: hsl(240 40% 12% / 0.6);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid hsl(0 0% 100% / 0.08);
+    box-shadow: var(--shadow-glass);
+  }
+  .glass-light {
+    background: hsl(0 0% 100% / 0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid hsl(0 0% 100% / 0.4);
+  }
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .gradient-text-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glow-button {
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-glow);
+    transition: all 0.3s ease;
+  }
+  .glow-button:hover {
+    box-shadow: 0 0 60px hsl(262 83% 58% / 0.6);
+    transform: translateY(-1px);
+  }
+}
+
+@layer utilities {
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.08), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(262 83% 58% / 0.4); }
+    50% { box-shadow: 0 0 40px hsl(262 83% 58% / 0.8); }
+  }
+  .animate-pulse-glow { animation: pulse-glow 2.5s ease-in-out infinite; }
+}
